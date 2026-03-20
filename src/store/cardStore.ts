@@ -30,23 +30,22 @@ export const useCardStore = create<CardStore>((set, get) => ({
       db.getAll('sm2States'),
     ])
 
-    // Seed on first launch
-    if (allCards.length === 0) {
+    const existingIds = new Set(allCards.map((c) => c.id))
+    const newSeedCards = seedCards.filter((c) => !existingIds.has(c.id))
+
+    if (newSeedCards.length > 0) {
       const tx = db.transaction(['cards', 'sm2States'], 'readwrite')
-      for (const card of seedCards) {
+      for (const card of newSeedCards) {
         await tx.objectStore('cards').put(card)
         await tx.objectStore('sm2States').put(defaultSM2State(card.id))
       }
       await tx.done
-
-      const cards = new Map(seedCards.map((c) => [c.id, c]))
-      const sm2 = new Map(seedCards.map((c) => [c.id, defaultSM2State(c.id)]))
-      set({ cards, sm2States: sm2, initialized: true })
-      return
     }
 
-    const cards = new Map(allCards.map((c) => [c.id, c]))
-    const sm2 = new Map(allSM2.map((s) => [s.cardId, s]))
+    const allCardsUpdated = [...allCards, ...newSeedCards]
+    const allSM2Updated = [...allSM2, ...newSeedCards.map((c) => defaultSM2State(c.id))]
+    const cards = new Map(allCardsUpdated.map((c) => [c.id, c]))
+    const sm2 = new Map(allSM2Updated.map((s) => [s.cardId, s]))
     set({ cards, sm2States: sm2, initialized: true })
   },
 

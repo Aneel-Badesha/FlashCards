@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useCallback, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useCardStore } from '../store/cardStore'
 import CardListItem from '../components/cards/CardListItem'
@@ -14,6 +14,9 @@ export default function BrowsePage() {
   const cards = useCardStore((s) => s.cards)
   const sm2States = useCardStore((s) => s.sm2States)
 
+  const PAGE_SIZE = 50
+  const [page, setPage] = useState(1)
+
   const filtered = useMemo(() => {
     let all = [...cards.values()]
     if (activeTag) {
@@ -27,6 +30,12 @@ export default function BrowsePage() {
     }
     return all.sort((a, b) => a.front.localeCompare(b.front))
   }, [cards, activeTag, search])
+
+  useEffect(() => { setPage(1) }, [filtered])
+
+  const visible = filtered.slice(0, page * PAGE_SIZE)
+  const hasMore = visible.length < filtered.length
+  const loadMore = useCallback(() => setPage((p) => p + 1), [])
 
   return (
     <div className="flex flex-col h-full">
@@ -76,13 +85,23 @@ export default function BrowsePage() {
             description={search ? 'Try a different search term.' : 'No cards in this topic yet.'}
           />
         ) : (
-          filtered.map((card) => (
-            <CardListItem
-              key={card.id}
-              card={card}
-              sm2={sm2States.get(card.id)}
-            />
-          ))
+          <>
+            {visible.map((card) => (
+              <CardListItem
+                key={card.id}
+                card={card}
+                sm2={sm2States.get(card.id)}
+              />
+            ))}
+            {hasMore && (
+              <button
+                onClick={loadMore}
+                className="mt-2 py-3 rounded-xl border border-slate-700 text-slate-400 text-sm hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              >
+                Show more ({filtered.length - visible.length} remaining)
+              </button>
+            )}
+          </>
         )}
       </div>
     </div>
