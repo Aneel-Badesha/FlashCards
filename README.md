@@ -1,7 +1,7 @@
 # FlashCards
 
 Interview prep flashcard app for OS, firmware, and embedded systems.
-Built as a PWA — runs in the browser and installs on your phone for offline use.
+Built as a PWA: runs in the browser and installs on your phone for offline use.
 
 ## Features
 - **Spaced repetition** (SM-2) — cards you struggle with appear more often
