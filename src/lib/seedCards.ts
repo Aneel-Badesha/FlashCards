@@ -2054,4 +2054,14 @@ Reverse bits:           use __builtin_bitreverse32(x) or lookup table
 
 Bit fields in registers: always use unsigned types and 1U shifts to avoid UB.`,
     ['General']),
+
+  card('seed-why-tesla', 'Why Tesla?',
+    `One of the moments that really stuck with me about Tesla was from a talk I attended, where a senior engineer shared a story about how the vehicle frame design was reimagined. He described how the frame used to be made up of many smaller stamped parts, and during a discussion, Elon Musk picked up a toy car and asked, 'Why can't we just make it like this — one single piece?'
+
+What stood out to me wasn't just the idea, but the response — initially, the engineers said it hadn't been done before. But instead of stopping there, they worked through the problem, and over time, went from many parts to just a few large cast pieces. That story really stuck with me because it reflects a culture where challenging assumptions and pushing engineering boundaries is actually encouraged.
+
+That's something I've found myself really drawn to in my own experience. During my internship at Astera Labs, I worked on firmware and built an optimized firmware updater that reduced update times by 67%. What made that especially meaningful was when someone told me it directly improved their day-to-day workflow — it showed me how impactful low-level, systems-level improvements can be.
+
+That's why this role on the wireless systems team is so exciting to me — it sits right at that intersection of embedded systems, real-time constraints, and large-scale impact. Being able to work on connectivity systems like OTA updates and telemetry, where small optimizations can affect millions of vehicles, is exactly the kind of problem space I want to be in.`,
+    ['General']),
 ]
