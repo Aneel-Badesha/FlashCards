@@ -5,7 +5,7 @@ import CardListItem from '../components/cards/CardListItem'
 import EmptyState from '../components/ui/EmptyState'
 import type { TopicTag } from '../types'
 
-const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking']
+const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'Software', 'Electronics', 'Hardware']
 
 export default function BrowsePage() {
   const { tag: tagParam } = useParams<{ tag?: string }>()

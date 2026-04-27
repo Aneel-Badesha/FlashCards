@@ -409,7 +409,7 @@ Generations:
 - DDR5: ~3200 MHz, 51.2+ GB/s; on-die ECC, higher density
 
 Key terms: CAS latency, tRCD, tRP, tRAS, bandwidth = 2 × frequency × bus width / 8`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-sram', 'SRAM',
     `Static Random Access Memory — uses flip-flops (6 transistors/cell) to hold bits without refresh.
@@ -419,7 +419,7 @@ Key terms: CAS latency, tRCD, tRP, tRAS, bandwidth = 2 × frequency × bus width
 - Does not need refresh cycles
 - Retains data as long as power is supplied
 - Used for CPU caches, register files, small fast buffers in MCUs`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-dram', 'DRAM',
     `Dynamic Random Access Memory — uses 1 transistor + 1 capacitor per cell; must be refreshed periodically.
@@ -428,7 +428,7 @@ Key terms: CAS latency, tRCD, tRP, tRAS, bandwidth = 2 × frequency × bus width
 - Capacitor leaks charge → needs refresh every ~64 ms
 - Used for main system RAM
 - Types: SDR, DDR, LPDDR (low-power for mobile), GDDR (graphics)`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-memmap', 'Memory Mapping',
     `Technique of assigning addresses to hardware resources (RAM, ROM, peripherals) in the CPU address space.
@@ -437,7 +437,7 @@ Key terms: CAS latency, tRCD, tRP, tRAS, bandwidth = 2 × frequency × bus width
 - Allows uniform address space for all resources
 - Device tree / linker script defines the memory map
 - Example: STM32 places GPIO registers at 0x40020000; writing to that address toggles a pin`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-ramrom', 'RAM vs ROM',
     `RAM (Random Access Memory): volatile, read/write, loses data on power loss.
@@ -454,7 +454,7 @@ Common embedded use:
 - Flash: store firmware (execute-in-place or load to RAM)
 - SRAM/DRAM: stack, heap, runtime data
 - EEPROM: small config/calibration values`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-flashmem', 'Flash Memory (NOR vs NAND)',
     `Non-volatile memory that stores data in floating-gate transistors.
@@ -470,7 +470,7 @@ NAND Flash:
 - Faster writes/erase, higher density, cheaper per bit
 - Used for bulk storage (eMMC, SD cards, SSDs, SPIFFS, LittleFS)
 - Requires wear leveling and bad block management`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-datatypes', 'C Data Type Sizes',
     `Standard sizes (may vary by platform/compiler — always verify with sizeof()):
@@ -487,7 +487,7 @@ NAND Flash:
 | pointer      | 4 or 8 bytes| 32-bit or 64-bit system           |
 
 Use <stdint.h> for guaranteed sizes: uint8_t, uint16_t, uint32_t, uint64_t`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-bitsbytes', 'Bits, Bytes, and Words',
     `Bit: smallest unit of data, 0 or 1.
@@ -500,7 +500,7 @@ Endianness:
 - Little endian: LSB at lowest address (x86, default ARM)
 
 Bit numbering: bit 0 = LSB, bit 7 (of a byte) = MSB.`,
-    ['Embedded']),
+    ['Software']),
 
   // ── CPU Architecture ───────────────────────────────────────────────────────
   card('seed-mmu', 'MMU',
@@ -514,7 +514,7 @@ Functions:
 
 Without MMU (bare-metal/RTOS): flat physical address space, no memory protection.
 With MMU (Linux): each process has its own virtual address space.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-pru', 'PRU',
     `Programmable Realtime Unit — small, deterministic microcontroller cores embedded in some SoCs (e.g. TI AM335x/BeagleBone).
@@ -541,7 +541,7 @@ TPU (Tensor Processing Unit, Google):
 - Custom ASIC for matrix multiply (neural network inference/training)
 - Higher performance/watt than GPU for ML workloads
 - Not general-purpose`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-risc', 'RISC',
     `Reduced Instruction Set Computer — CPU architecture philosophy:
@@ -554,7 +554,7 @@ TPU (Tensor Processing Unit, Google):
 Examples: ARM, MIPS, RISC-V, PowerPC
 
 vs CISC (Complex ISC — x86): variable-length instructions, operations directly on memory, more complex decoding`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-simd', 'SIMD',
     `Single Instruction, Multiple Data — CPU executes one instruction on multiple data elements in parallel.
@@ -563,7 +563,7 @@ vs CISC (Complex ISC — x86): variable-length instructions, operations directly
 - Used in: DSP, image processing, ML inference, audio
 - Instruction sets: ARM NEON (128-bit), ARM SVE (scalable), x86 SSE/AVX
 - Compiler can auto-vectorize loops with -O2/-O3`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-mips', 'MIPS Architecture',
     `Microprocessor without Interlocked Pipelined Stages — classic RISC architecture.
@@ -575,7 +575,7 @@ vs CISC (Complex ISC — x86): variable-length instructions, operations directly
 - Originally designed to run at full clock speed with no pipeline stalls
 - Widely used in embedded systems, routers, older gaming consoles (PlayStation 1/2)
 - MIPS ISA licensed by MIPS Technologies (now open-sourced)`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-phy', 'PHY (Physical Layer)',
     `Physical Layer chip — implements the electrical/optical portion of a communication interface (OSI Layer 1).
@@ -587,7 +587,7 @@ vs CISC (Complex ISC — x86): variable-length instructions, operations directly
   - USB PHY: differential signaling, impedance matching
   - SERDES PHY: high-speed serialization/deserialization (PCIe, SATA, MIPI)
 - Connected to MAC via RGMII, SGMII, RMII, MII interfaces`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-compilers', 'GCC vs LLVM',
     `GCC (GNU Compiler Collection):
@@ -603,7 +603,7 @@ LLVM / Clang:
 - LLVM IR allows reuse of optimization passes across targets
 
 Both produce equivalent code quality at high optimization levels.`,
-    ['Firmware']),
+    ['Software']),
 
   card('seed-compilepipeline', 'Compilation Pipeline',
     `Steps to turn source code into an executable:
@@ -617,7 +617,7 @@ Both produce equivalent code quality at high optimization levels.`,
    - Produces ELF, binary (.bin), Intel HEX (.hex), or Motorola S-record (.srec)
 
 Flags: -E (preprocess only), -S (compile to asm), -c (compile + assemble, no link)`,
-    ['Firmware']),
+    ['Software']),
 
   card('seed-fwformats', 'Firmware Image Formats',
     `Common formats for firmware binary distribution:
@@ -628,7 +628,7 @@ Flags: -E (preprocess only), -S (compile to asm), -c (compile + assemble, no lin
 .elf — Executable and Linkable Format: rich format with sections, symbols, debug info; used by debuggers (GDB); usually converted to .bin/.hex for flashing
 
 Flashing tools: OpenOCD, pyOCD, ST-Link Utility, esptool (ESP32), dfu-util (USB DFU)`,
-    ['Firmware']),
+    ['Software']),
 
   card('seed-alu', 'ALU',
     `Arithmetic Logic Unit — combinational circuit that performs integer arithmetic and bitwise logic.
@@ -641,7 +641,7 @@ Operations:
 
 The ALU outputs a result + status flags which drive conditional branches.
 Part of the CPU datapath alongside registers and the control unit.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-bus', 'Bus (Computer)',
     `Shared communication pathway connecting CPU, memory, and peripherals.
@@ -656,7 +656,7 @@ Common peripheral buses:
 - PCIe: high-speed point-to-point for cards/SSDs
 - USB: universal serial bus for external peripherals
 - I2C, SPI, UART: low-speed embedded peripheral buses`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-mux', 'Multiplexer (MUX)',
     `Combinational circuit that selects one of N inputs and routes it to a single output based on select lines.
@@ -665,7 +665,7 @@ Common peripheral buses:
 - Used in: data path selection, GPIO alternate function selection, address decoding
 - Demultiplexer (DEMUX): opposite — 1 input → N outputs
 - Pin multiplexing in MCUs: same physical pin can be GPIO, SPI_MOSI, UART_TX, etc. — configured via alternate function registers`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-drivers', 'Device Drivers',
     `Software layer that abstracts hardware and provides a standard interface to the OS or application.
@@ -1040,7 +1040,7 @@ SPIFFS (SPI Flash File System):
 - Older ESP32/ESP8266 filesystem
 - Flat (no directories), no wear leveling
 - Largely replaced by LittleFS`,
-    ['Firmware']),
+    ['Software']),
 
   // ── Number Representation ─────────────────────────────────────────────────
   card('seed-twoscomplement', "Two's Complement",
@@ -1056,7 +1056,7 @@ Properties:
   - 8-bit: -128 to +127
   - 32-bit: -2,147,483,648 to +2,147,483,647
 - Addition/subtraction work identically for signed and unsigned — hardware reuse`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-binaryarith', 'Binary Arithmetic',
     `Addition: same as decimal but carry at 2 instead of 10.
@@ -1072,7 +1072,7 @@ Division: repeated subtraction or shift-and-subtract.
 Overflow detection:
 - Unsigned: carry out of MSB
 - Signed: carry into MSB ≠ carry out of MSB (or simply: result sign wrong)`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-floatingpoint', 'Floating Point (IEEE 754)',
     `Standard for representing real numbers in binary.
@@ -1090,7 +1090,7 @@ Special values:
 Precision: float = ~7 decimal digits; double = ~15 decimal digits.
 Gotcha: floating point is not exact — 0.1 + 0.2 ≠ 0.3 in binary!
 Avoid in embedded if no FPU — use fixed-point arithmetic instead.`,
-    ['Embedded']),
+    ['Software']),
 
   // ── C Language ─────────────────────────────────────────────────────────────
   card('seed-cpointers', 'C Pointers',
@@ -1107,7 +1107,7 @@ Function pointer: int (*fp)(int, int); — points to a function
 Double pointer: int **pp; — pointer to pointer (used for 2D arrays, output params)
 
 Common bugs: dangling pointer (pointing to freed memory), buffer overflow, uninitialized pointer.`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-cstructs', 'C Structs',
     `User-defined composite data type grouping related variables.
@@ -1125,7 +1125,7 @@ Padding: compiler may add bytes between fields for alignment.
   Use __attribute__((packed)) or #pragma pack to eliminate padding (watch for unaligned access).
 
 Bit fields: struct { uint8_t flag:1; uint8_t count:7; }; — packs into 1 byte.`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-cenums', 'C Enums',
     `Named integer constants that improve code readability.
@@ -1140,7 +1140,7 @@ typedef enum {
 - Underlying type is int (or compiler-chosen)
 - Use for state machines, command codes, error codes
 - In C++ scoped enums (enum class) prevent name collisions`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-ckeywords', 'C: const, volatile, static',
     `const: variable value cannot be modified after initialization.
@@ -1157,7 +1157,7 @@ static:
   - Inside function: variable persists across calls (initialized once)
   - At file scope: variable/function is private to translation unit (internal linkage)
   - In class (C++): shared across all instances`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-cbitops', 'C Bit Operations',
     `Essential for embedded register manipulation.
@@ -1173,7 +1173,7 @@ Shift rules:
 - Left shift (<<): multiply by 2 per shift
 - Right shift (>>): divide by 2; logical (fills 0) for unsigned, arithmetic (fills sign bit) for signed
 - Always use 1U (unsigned) to avoid undefined behavior in shifts`,
-    ['Embedded']),
+    ['Software']),
 
   card('seed-cmalloc', 'malloc / free / Memory Management in C',
     `Dynamic heap allocation.
@@ -1190,7 +1190,7 @@ Rules:
 - Don't access beyond allocation (buffer overflow)
 
 Embedded: malloc is often avoided in bare-metal/RTOS — use static buffers or RTOS memory pools for deterministic behavior and to avoid fragmentation.`,
-    ['Embedded']),
+    ['Software']),
 
   // ── Data Structures & Algorithms ──────────────────────────────────────────
   card('seed-array', 'Array',
@@ -1203,7 +1203,7 @@ Embedded: malloc is often avoided in bare-metal/RTOS — use static buffers or R
 
 Dynamic array (vector): doubles capacity on overflow; amortized O(1) append.
 Fixed-size arrays preferred in embedded to avoid heap allocation.`,
-    ['General']),
+    ['Software']),
 
   card('seed-linkedlist', 'Linked List',
     `Sequence of nodes where each node holds a value and a pointer to the next node.
@@ -1218,7 +1218,7 @@ Tradeoffs vs array:
 - Poor cache locality (nodes scattered in heap)
 
 Used for: OS ready queues, free lists, stacks/queues when size is dynamic.`,
-    ['General']),
+    ['Software']),
 
   card('seed-stack', 'Stack',
     `LIFO (Last In First Out) data structure.
@@ -1230,7 +1230,7 @@ Uses:
 - Call stack: function call frames, local variables, return addresses
 - Expression evaluation, undo operations, DFS traversal
 - Buffer for interrupt service routines in embedded systems`,
-    ['General']),
+    ['Software']),
 
   card('seed-queue', 'Queue',
     `FIFO (First In First Out) data structure.
@@ -1243,7 +1243,7 @@ Variants:
 - Deque (double-ended queue): insert/remove from both ends
 
 Uses: OS process/task scheduling, message passing, BFS traversal, interrupt/event queues in embedded RTOS.`,
-    ['General']),
+    ['Software']),
 
   card('seed-hashtable', 'Hash Table',
     `Data structure for O(1) average-case key lookup, insert, and delete.
@@ -1258,7 +1258,7 @@ Worst case: O(n) if all keys collide; O(1) amortized average.
 
 Uses: symbol tables, caches, dictionaries, deduplication.
 C: no built-in hash table; use uthash library or custom implementation.`,
-    ['General']),
+    ['Software']),
 
   card('seed-bst', 'Binary Search Tree (BST)',
     `Binary tree where left child < node < right child (for all nodes).
@@ -1271,7 +1271,7 @@ Operations (balanced):
 
 Worst case (degenerate/sorted input): O(n) — tree becomes a linked list.
 Self-balancing variants: AVL tree (strict balance, fast lookup), Red-Black tree (used in Linux kernel, C++ std::map, Java TreeMap).`,
-    ['General']),
+    ['Software']),
 
   card('seed-bigo', 'Big O Notation',
     `Describes the asymptotic time or space complexity of an algorithm as input size n grows.
@@ -1286,7 +1286,7 @@ O(2^n)     — exponential (naive recursive Fibonacci)
 O(n!)      — factorial (brute-force TSP)
 
 Rules: drop constants (3n → O(n)), drop lower-order terms (n²+n → O(n²)).`,
-    ['General']),
+    ['Software']),
 
   card('seed-sorting', 'Sorting Algorithms',
     `Comparison-based sorts:
@@ -1298,7 +1298,7 @@ Rules: drop constants (3n → O(n)), drop lower-order terms (n²+n → O(n²)).`
 - Heap sort: O(n log n) all cases, O(1) space — not stable, worse cache behavior than quicksort
 
 Non-comparison: Counting sort, Radix sort — O(n) for limited key ranges.`,
-    ['General']),
+    ['Software']),
 
   card('seed-graphtraversal', 'BFS and DFS',
     `BFS (Breadth-First Search):
@@ -1314,7 +1314,7 @@ DFS (Depth-First Search):
 Binary search:
 - Search sorted array in O(log n) by halving the search space each step
 - mid = left + (right - left) / 2  ← avoids integer overflow`,
-    ['General']),
+    ['Software']),
 
   card('seed-binarysearch', 'Binary Search',
     `Efficiently search a sorted array in O(log n).
@@ -1330,7 +1330,7 @@ Algorithm:
 
 Key: use left + (right - left) / 2 (not (left + right) / 2) to prevent overflow.
 Precondition: array must be sorted.`,
-    ['General']),
+    ['Software']),
 
   // ── Electronics ────────────────────────────────────────────────────────────
   card('seed-resistor', 'Resistor & Ohm\'s Law',
@@ -1345,7 +1345,7 @@ Series: R_total = R1 + R2 + ... (same current, voltages add)
 Parallel: 1/R_total = 1/R1 + 1/R2 + ... (same voltage, currents add)
 
 Voltage divider: V_out = V_in × R2 / (R1 + R2) — used for level shifting, ADC input scaling.`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-capacitor', 'Capacitor',
     `Passive component that stores energy in an electric field.
@@ -1362,7 +1362,7 @@ Uses in embedded:
 
 Series: 1/C_total = 1/C1 + 1/C2
 Parallel: C_total = C1 + C2`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-inductor', 'Inductor',
     `Passive component that stores energy in a magnetic field.
@@ -1379,7 +1379,7 @@ Uses:
 
 Series: L_total = L1 + L2
 Parallel: 1/L_total = 1/L1 + 1/L2`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-opamp', 'Op-Amp',
     `Operational Amplifier — high-gain differential voltage amplifier.
@@ -1395,7 +1395,7 @@ Key configurations:
 
 Virtual short principle (in negative feedback): V+ ≈ V- for ideal op-amp.
 Common parts: LM358, TL071, MCP6001`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-transistor', 'Transistors (BJT & MOSFET)',
     `BJT (Bipolar Junction Transistor):
@@ -1413,7 +1413,7 @@ MOSFET (Metal-Oxide-Semiconductor FET):
 - R_DS(on): low for power MOSFETs (mΩ range)
 
 Logic-level MOSFET: can be fully switched by 3.3V/5V GPIO.`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-filters', 'Filters (Low-pass, High-pass, Band-pass)',
     `Filters pass certain frequency ranges and attenuate others.
@@ -1430,7 +1430,7 @@ Band-pass filter: passes a range of frequencies (use LC or op-amp design).
   Use: audio, RF, sensor signal conditioning
 
 Active filter (op-amp + RC): provides gain and sharper roll-off (Butterworth, Sallen-Key topology).`,
-    ['Embedded']),
+    ['Electronics']),
 
   // ── Embedded: ADC / DAC / PWM / Timers ────────────────────────────────────
   card('seed-adc', 'ADC (Analog-to-Digital Converter)',
@@ -1448,7 +1448,7 @@ Common types:
 - Flash ADC: very fast (GHz), expensive, low resolution
 
 DAC (Digital-to-Analog): opposite — converts digital value to analog voltage. Used for audio output, reference generation.`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-pwm', 'PWM (Pulse Width Modulation)',
     `Technique to encode an analog value as a digital signal's duty cycle.
@@ -1466,7 +1466,7 @@ Uses:
 - Servo control: 50Hz, 1–2ms pulse width encodes angle
 
 Configured via timer peripheral: ARR (auto-reload) sets period, CCR (capture-compare) sets duty cycle.`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-timers', 'Timers & Counters',
     `Hardware peripheral that counts clock cycles, generating events based on time.
@@ -1484,7 +1484,7 @@ Key registers (ARM Cortex-M example):
 - CNT: current counter value
 
 SysTick: 24-bit countdown timer in every Cortex-M core; used for RTOS scheduler tick.`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-watchdog', 'Watchdog Timer',
     `Hardware timer that resets the MCU if not periodically "kicked" (refreshed) by software — detects software lockups.
@@ -1590,7 +1590,7 @@ Typical SoC components:
 - Bus fabric: AXI/AHB interconnect between all blocks
 
 Examples: Raspberry Pi (BCM2711), STM32 (Cortex-M), NVIDIA Jetson, Apple M-series`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-cortexm', 'ARM Cortex-M',
     `Family of 32-bit RISC processor cores by ARM, optimized for microcontrollers.
@@ -1608,7 +1608,7 @@ Key features (all Cortex-M):
 - SysTick: 24-bit system timer
 - MPU (optional): memory protection
 - Exception model: 16 system exceptions + up to 240 IRQs`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-harvardvon', 'Harvard vs Von Neumann Architecture',
     `Von Neumann:
@@ -1623,7 +1623,7 @@ Harvard:
 - CPU can fetch next instruction while reading/writing data simultaneously
 - Faster for fixed programs (code in flash, data in RAM)
 - Examples: AVR, PIC, DSPs, ARM Cortex-M (modified Harvard — unified address space but separate instruction/data buses internally)`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-usb', 'USB',
     `Universal Serial Bus — standard for connecting peripherals to a host.
@@ -1645,7 +1645,7 @@ Enumeration (plug-in sequence):
 4. Host loads driver, device is ready
 
 Descriptors: Device, Configuration, Interface, Endpoint, String`,
-    ['Embedded']),
+    ['Hardware']),
 
   card('seed-crc', 'CRC (Cyclic Redundancy Check)',
     `Error detection algorithm that generates a fixed-size checksum from data using polynomial division.
@@ -1699,7 +1699,7 @@ Hardware debounce:
 - SR latch with SPDT switch: no bouncing with dual-throw switch
 
 Rule of thumb: 20–50ms debounce time for most tactile buttons.`,
-    ['Embedded']),
+    ['Electronics']),
 
   card('seed-endianness', 'Endianness',
     `Byte order used to store multi-byte values in memory.
@@ -1719,7 +1719,7 @@ Conversion (C):
 Union trick to detect endianness at runtime:
   union { uint32_t i; uint8_t b[4]; } u = {0x01020304};
   if (u.b[0] == 1) /* big-endian */ else /* little-endian */`,
-    ['Embedded']),
+    ['Software']),
 
   // ── Computer Architecture ─────────────────────────────────────────────────
   card('seed-pipeline', 'CPU Pipeline',
@@ -1736,7 +1736,7 @@ Without pipeline: 5 cycles per instruction.
 With pipeline: 1 instruction completes per cycle (steady state) — 5× throughput.
 
 Modern CPUs have 10–20+ stages and execute multiple instructions per cycle (superscalar).`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-hazards', 'Pipeline Hazards',
     `Situations that prevent the pipeline from executing at 1 instruction/cycle.
@@ -1753,7 +1753,7 @@ Structural hazard: two instructions need the same hardware resource simultaneous
 - Fix: add hardware (e.g. separate instruction and data caches), or stall
 
 Stall penalty: each stall cycle = wasted throughput.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-branchpred', 'Branch Prediction',
     `CPU technique to speculatively execute past a branch before knowing the outcome.
@@ -1770,7 +1770,7 @@ Dynamic prediction (hardware):
 
 Misprediction penalty: ~15–20 cycles on modern out-of-order CPUs.
 Impact: tight loops predict well (>99%); if/else chains predict poorly.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-cachewritepolicy', 'Write-Through vs Write-Back Cache',
     `Policies for handling writes to cached data.
@@ -1789,7 +1789,7 @@ Write-back:
 
 Write allocate: on write miss, load cache line first (write-back policy).
 No write allocate: write directly to memory on miss (write-through policy).`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-membarrier', 'Memory Ordering & Memory Barriers',
     `CPUs and compilers reorder memory operations for performance. This can break concurrent code.
@@ -1807,7 +1807,7 @@ C/C++ use:
   std::atomic<T> variables imply barriers on operations
 
 Embedded MMIO: use volatile + memory barriers or barrier intrinsics (__DSB(), __DMB()) to prevent register access reordering.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-atomics', 'Atomic Operations',
     `Operations that complete as a single, indivisible unit — no other thread can observe a partial state.
@@ -1828,7 +1828,7 @@ C11/C++11 atomics:
   atomic_fetch_add(&x, 1);  // thread-safe increment
 
 Use: lock-free queues, reference counting, spinlocks, flags shared between ISR and main.`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-superscalar', 'Superscalar & Out-of-Order Execution',
     `Superscalar: CPU fetches and executes multiple instructions per clock cycle using multiple execution units.
@@ -1841,7 +1841,7 @@ Out-of-order (OoO) execution: CPU reorders instructions dynamically to avoid sta
 - Commit: results committed in original program order (maintains correct visible behavior)
 
 Effect on embedded: deterministic timing becomes very hard to calculate on OoO cores (hard real-time prefers in-order cores like Cortex-R series).`,
-    ['Firmware']),
+    ['Hardware']),
 
   card('seed-riscv', 'RISC-V',
     `Open, royalty-free RISC instruction set architecture (ISA) developed at UC Berkeley.
@@ -1859,7 +1859,7 @@ Key properties:
 Growing adoption:
 - SiFive, Western Digital drives, ESP32-C3 (RISC-V MCU), StarFive VisionFive (Linux SBC)
 - Competing with ARM in embedded and server markets`,
-    ['Firmware']),
+    ['Hardware']),
 
   // ── Networking (IoT-relevant) ─────────────────────────────────────────────
   card('seed-arp', 'ARP (Address Resolution Protocol)',
@@ -2010,7 +2010,7 @@ Operations:
 Priority Queue: abstract data type backed by a heap. Dequeue always returns highest-priority item.
 
 Uses: Dijkstra's algorithm, A*, task scheduling, Huffman coding, OS process scheduling (RTOS task queues).`,
-    ['General']),
+    ['Software']),
 
   card('seed-ringbuffer', 'Ring Buffer (Circular Buffer)',
     `Fixed-size FIFO buffer where the write and read pointers wrap around when they reach the end.
@@ -2034,7 +2034,7 @@ Essential in embedded:
 - UART RX/TX buffers (ISR writes, main loop reads)
 - Audio streaming (DMA writes, codec reads)
 - Event/message queues in RTOS`,
-    ['General']),
+    ['Software']),
 
   card('seed-bitmanip', 'Bit Manipulation Tricks',
     `Common bit operations used in embedded and competitive programming.
@@ -2053,15 +2053,737 @@ Sign extend N-bit val:  (x << (32-N)) >> (32-N)   (arithmetic shift)
 Reverse bits:           use __builtin_bitreverse32(x) or lookup table
 
 Bit fields in registers: always use unsigned types and 1U shifts to avoid UB.`,
-    ['General']),
+    ['Software']),
 
-  card('seed-why-tesla', 'Why Tesla?',
-    `One of the moments that really stuck with me about Tesla was from a talk I attended, where a senior engineer shared a story about how the vehicle frame design was reimagined. He described how the frame used to be made up of many smaller stamped parts, and during a discussion, Elon Musk picked up a toy car and asked, 'Why can't we just make it like this — one single piece?'
+  // ── Software: C++ ─────────────────────────────────────────────────────────
+  card('seed-cpp-classes', 'C++ Classes & Objects',
+    `A class is a user-defined type that bundles data (members) and behavior (methods) together.
 
-What stood out to me wasn't just the idea, but the response — initially, the engineers said it hadn't been done before. But instead of stopping there, they worked through the problem, and over time, went from many parts to just a few large cast pieces. That story really stuck with me because it reflects a culture where challenging assumptions and pushing engineering boundaries is actually encouraged.
+class Sensor {
+public:
+    Sensor(int id);          // constructor
+    ~Sensor();               // destructor
+    int read() const;        // const method (does not modify state)
+private:
+    int id_;
+    float lastValue_;
+};
 
-That's something I've found myself really drawn to in my own experience. During my internship at Astera Labs, I worked on firmware and built an optimized firmware updater that reduced update times by 67%. What made that especially meaningful was when someone told me it directly improved their day-to-day workflow — it showed me how impactful low-level, systems-level improvements can be.
+Access specifiers:
+- public: accessible from anywhere
+- private: only inside the class (default)
+- protected: accessible in class and derived classes
 
-That's why this role on the wireless systems team is so exciting to me — it sits right at that intersection of embedded systems, real-time constraints, and large-scale impact. Being able to work on connectivity systems like OTA updates and telemetry, where small optimizations can affect millions of vehicles, is exactly the kind of problem space I want to be in.`,
-    ['General']),
+Member init list (preferred over assignment in constructor body):
+    Sensor::Sensor(int id) : id_(id), lastValue_(0.0f) {}
+
+RAII (Resource Acquisition Is Initialization): acquire resources in constructor, release in destructor — guarantees cleanup on scope exit.`,
+    ['Software']),
+
+  card('seed-cpp-inheritance', 'C++ Inheritance & Polymorphism',
+    `Inheritance: a derived class extends a base class.
+
+class Shape {
+public:
+    virtual double area() const = 0;   // pure virtual → abstract class
+    virtual ~Shape() = default;        // virtual destructor (always for polymorphic base)
+};
+
+class Circle : public Shape {
+public:
+    Circle(double r) : r_(r) {}
+    double area() const override { return 3.14159 * r_ * r_; }
+private:
+    double r_;
+};
+
+Polymorphism: a base pointer can call derived methods through the vtable.
+    Shape* s = new Circle(2.0);
+    s->area();   // calls Circle::area() via vtable
+
+Inheritance types:
+- public: "is-a" relationship (most common)
+- private: "implemented-in-terms-of"
+- multiple inheritance: allowed but use sparingly (diamond problem)`,
+    ['Software']),
+
+  card('seed-cpp-templates', 'C++ Templates',
+    `Generic programming — write code once that works for many types.
+
+Function template:
+    template <typename T>
+    T max(T a, T b) { return (a > b) ? a : b; }
+    max(3, 7);          // T = int
+    max(2.5, 1.0);      // T = double
+
+Class template:
+    template <typename T, size_t N>
+    class FixedArray {
+        T data[N];
+    public:
+        T& operator[](size_t i) { return data[i]; }
+    };
+    FixedArray<int, 8> buf;
+
+Compile-time: each instantiation generates a separate type → no runtime cost, but bloated binaries possible.
+
+Modern features:
+- variadic templates: template<typename... Args>
+- concepts (C++20): constrain template params (template<std::integral T>)
+- constexpr: evaluate at compile time`,
+    ['Software']),
+
+  card('seed-cpp-smart-pointers', 'C++ Smart Pointers',
+    `Wrappers around raw pointers that automate ownership and cleanup. Defined in <memory>.
+
+std::unique_ptr<T>: exclusive ownership, no copy, move-only.
+    auto p = std::make_unique<Sensor>(42);
+    // freed automatically when p goes out of scope
+
+std::shared_ptr<T>: shared ownership via reference counting.
+    auto p1 = std::make_shared<Sensor>(42);
+    auto p2 = p1;   // refcount = 2
+    // freed when last shared_ptr is destroyed
+
+std::weak_ptr<T>: non-owning observer of a shared_ptr; breaks reference cycles.
+    std::weak_ptr<Sensor> w = p1;
+    if (auto sp = w.lock()) { sp->read(); }
+
+Rules:
+- Prefer unique_ptr by default
+- Use shared_ptr only when ownership is genuinely shared
+- Never mix raw new/delete with smart pointers managing the same object`,
+    ['Software']),
+
+  card('seed-cpp-stl-containers', 'C++ STL Containers',
+    `Standard Template Library containers cover most data structure needs.
+
+Sequence containers:
+- std::vector<T>: dynamic array; O(1) random access, amortized O(1) push_back
+- std::array<T, N>: fixed-size array on the stack; safer than C arrays
+- std::deque<T>: double-ended queue; O(1) push_front/back
+- std::list<T>: doubly linked list; O(1) splice, no random access
+- std::forward_list<T>: singly linked list
+
+Associative (sorted, tree-based):
+- std::map<K,V> / std::set<K>: O(log n) ops, ordered iteration
+
+Unordered (hash-based):
+- std::unordered_map<K,V> / std::unordered_set<K>: average O(1) ops
+
+Adapters: std::stack, std::queue, std::priority_queue (built on top of vector/deque).
+
+Default to std::vector unless you have a specific reason to choose otherwise.`,
+    ['Software']),
+
+  card('seed-cpp-rule-of-three', 'C++ Rule of Three / Five / Zero',
+    `Rule of Three: if a class needs a custom destructor, copy constructor, OR copy assignment operator, it almost certainly needs all three.
+
+Rule of Five (C++11+): also define move constructor and move assignment operator if you define any of the five special members.
+
+Rule of Zero: prefer NOT defining any of them. Use STL containers and smart pointers so the compiler-generated defaults work correctly.
+
+class Buffer {
+    std::vector<uint8_t> data_;   // manages its own memory
+    // No need to define dtor/copy/move — compiler defaults work
+};
+
+If you must manage a raw resource, prefer wrapping it in unique_ptr/shared_ptr or a small RAII wrapper rather than coding all five members.`,
+    ['Software']),
+
+  card('seed-cpp-references', 'C++ References vs Pointers',
+    `Reference: an alias for an existing object — must be initialized, cannot be reseated, cannot be null.
+
+    int x = 5;
+    int& r = x;     // r is another name for x
+    r = 10;         // x is now 10
+
+Pointer: a variable holding an address — can be null, can be reassigned, supports arithmetic.
+
+When to use which:
+- Function parameter, no null needed: pass by reference (T& or const T&)
+- Optional parameter, may be null: use a pointer (T*) or std::optional
+- Polymorphism through a base type: pointer or reference (both work via vtable)
+- Owning a heap object: use a smart pointer, not raw new/delete
+
+Rvalue reference (T&&): binds to temporaries → enables move semantics and perfect forwarding.`,
+    ['Software']),
+
+  card('seed-cpp-lambda', 'C++ Lambda Expressions',
+    `Anonymous function objects. Capture variables from the surrounding scope.
+
+    auto add = [](int a, int b) { return a + b; };
+    add(3, 4);    // 7
+
+Capture clause:
+- [=]    capture by value (copy)
+- [&]    capture by reference
+- [x]    capture x by value
+- [&x]   capture x by reference
+- [this] capture enclosing class
+- [=, &x] capture all by value, x by reference
+
+Examples:
+    int factor = 3;
+    auto scale = [factor](int n) { return n * factor; };
+
+    std::vector<int> v = {1,2,3};
+    std::for_each(v.begin(), v.end(), [](int x) { std::cout << x; });
+
+mutable lambda: [x]() mutable { x++; }  — modifies the captured copy.
+Generic lambda (C++14+): [](auto a, auto b) { return a + b; }`,
+    ['Software']),
+
+  card('seed-c-vs-cpp', 'C vs C++',
+    `C: procedural, minimal runtime, no classes/templates/exceptions.
+- Pros: simple, predictable, ABI-stable, ubiquitous in OS/firmware
+- Cons: manual memory management, no type-safe generics, easy to misuse pointers
+
+C++: superset that adds OOP, templates, RAII, the STL, exceptions.
+- Pros: zero-cost abstractions, RAII for resource safety, generic algorithms via templates
+- Cons: more complex, larger binaries, longer compile times, exception/RTTI overhead in embedded
+
+Embedded use:
+- C dominates bare-metal/RTOS firmware (no STL/exceptions, predictable footprint)
+- C++ widely used in larger embedded (Linux apps, robotics, automotive) — often "embedded C++" subset (no exceptions, no RTTI, careful with templates)
+- Most C code is valid C++; main differences: stricter type checking, no implicit void* conversion, struct names vs typedef`,
+    ['Software']),
+
+  card('seed-recursion', 'Recursion',
+    `A function that calls itself, breaking a problem into smaller subproblems.
+
+Two parts:
+- Base case: terminating condition that returns directly
+- Recursive case: calls the function on a smaller input
+
+Example:
+    int factorial(int n) {
+        if (n <= 1) return 1;       // base
+        return n * factorial(n-1);  // recursive
+    }
+
+Pros: clean expression of divide-and-conquer (tree traversal, merge sort, DFS).
+Cons: stack overhead per call; deep recursion can overflow stack — embedded systems prefer iteration.
+
+Tail recursion: recursive call is the last operation; some compilers optimize into a loop (tail-call optimization, TCO).
+Memoization: cache subproblem results to avoid recomputation (top-down DP).`,
+    ['Software']),
+
+  card('seed-dynamic-programming', 'Dynamic Programming',
+    `Algorithmic technique that solves problems by combining solutions to overlapping subproblems and storing them.
+
+When DP applies:
+- Optimal substructure: optimal solution = combination of optimal subsolutions
+- Overlapping subproblems: same subproblems solved repeatedly
+
+Approaches:
+- Top-down (memoization): recurse + cache results
+- Bottom-up (tabulation): build a table from smallest subproblem up
+
+Example: Fibonacci
+    Naive recursion: O(2^n)
+    Memoized:        O(n) time, O(n) space
+    Bottom-up:       O(n) time, O(1) space (just keep last two values)
+
+Classic problems: coin change, knapsack, longest common subsequence, edit distance, matrix chain multiplication.`,
+    ['Software']),
+
+  card('seed-greedy', 'Greedy Algorithms',
+    `Make the locally optimal choice at each step, hoping it leads to a global optimum.
+
+Works when: the problem has the greedy choice property (local optimum → global optimum) and optimal substructure.
+
+Examples that work:
+- Activity selection: pick earliest-finishing activity
+- Huffman coding: combine two least-frequent nodes
+- Dijkstra's algorithm: pick nearest unvisited node
+- Kruskal's MST: pick lightest edge that doesn't form a cycle
+
+Examples that fail with greedy (need DP):
+- 0/1 knapsack (works only for fractional knapsack)
+- Coin change with arbitrary denominations (works only for canonical coin systems)
+
+Rule of thumb: try greedy first, but prove correctness — counterexamples are common.`,
+    ['Software']),
+
+  card('seed-undefined-behavior', 'Undefined Behavior (C/C++)',
+    `Behavior the language standard does not define. The compiler is allowed to do anything — including time travel.
+
+Common UB:
+- Dereferencing NULL or uninitialized pointers
+- Array index out of bounds
+- Signed integer overflow (unsigned overflow is defined as wraparound)
+- Reading from an uninitialized variable
+- Modifying a const object via cast
+- Data races on non-atomic shared variables
+- Shifting by ≥ the width of the type (1 << 32 on 32-bit int)
+- Strict aliasing violations (accessing memory through an incompatible pointer type)
+
+Why it matters: optimizers assume UB never happens — code with UB may "work" with -O0 and silently break with -O2.
+
+Tools: UBSan (-fsanitize=undefined), ASan, valgrind, MSVC /sanitize=address.`,
+    ['Software']),
+
+  // ── Electronics ────────────────────────────────────────────────────────────
+  card('seed-diode', 'Diode',
+    `Two-terminal semiconductor that conducts current in one direction (anode → cathode).
+
+Key parameters:
+- Forward voltage drop (Vf): ~0.7V silicon, ~0.3V Schottky, ~2V LED (color-dependent)
+- Reverse breakdown voltage: max reverse voltage before conduction
+- Forward current rating: max steady-state current
+
+Common types:
+- Standard rectifier (1N4001-7): 50V–1000V, slow recovery
+- Schottky (1N5817, BAT54): low Vf (~0.3V), fast switching, leakage at high temp
+- Zener: conducts in reverse above breakdown — voltage reference / clamping
+- Flyback / freewheeling diode: across inductive loads (motors, relays) to absorb voltage spike when current is interrupted
+- LED: emits light when forward biased; always use a current-limiting resistor
+
+Diode equation: I = Is × (e^(V/(nVt)) − 1)`,
+    ['Electronics']),
+
+  card('seed-ohms-power-laws', "Kirchhoff's Laws",
+    `Two fundamental laws of circuit analysis.
+
+Kirchhoff's Current Law (KCL): the sum of currents entering a node equals the sum of currents leaving it.
+    Σ I_in = Σ I_out
+    (charge conservation)
+
+Kirchhoff's Voltage Law (KVL): the sum of voltage drops around any closed loop equals zero.
+    Σ V_loop = 0
+    (energy conservation)
+
+Combined with Ohm's Law (V = IR), KCL and KVL let you solve any linear circuit:
+- Mesh analysis: write KVL for each loop, solve for loop currents
+- Nodal analysis: write KCL for each node, solve for node voltages
+
+Practical use: hand-derive op-amp gain, Wheatstone bridge balance, ladder networks.`,
+    ['Electronics']),
+
+  card('seed-voltage-regulator', 'Voltage Regulators (Linear vs Switching)',
+    `Convert an unregulated input voltage to a stable, lower output voltage.
+
+Linear regulator (LDO):
+- Drops voltage as heat across a pass transistor
+- Efficiency = Vout / Vin (e.g. 5V → 3.3V at 1A wastes 1.7W)
+- Pros: cheap, low noise, simple (just bypass caps), fast transient response
+- Cons: poor efficiency for big drops; needs heatsink at higher currents
+- Examples: AMS1117, LM7805, MCP1700
+
+Switching regulator (buck / boost / buck-boost):
+- Switches transistor at high frequency (kHz–MHz); inductor + capacitor smooth the output
+- Efficiency: 85–95% typical
+- Pros: high efficiency, can step up (boost) or invert
+- Cons: more components (inductor, diode), switching noise, more layout-sensitive
+- Examples: TPS54x, MP2307, LM2596
+
+Rule of thumb: small Vin–Vout difference at low current → LDO; otherwise → switcher.`,
+    ['Electronics']),
+
+  card('seed-pull-resistor', 'Pull-Up / Pull-Down Resistors',
+    `Resistors used to set a default logic level on a digital input that would otherwise float.
+
+Pull-up: resistor between pin and Vcc → idle HIGH; switch/IC drives LOW.
+Pull-down: resistor between pin and GND → idle LOW; switch/IC drives HIGH.
+
+Typical values:
+- Strong pull (5–10 kΩ): fast response, more current draw
+- Weak pull (47–100 kΩ): low power, slower edges due to RC with parasitic capacitance
+- I2C bus: 4.7 kΩ pull-ups required (open-drain bus)
+
+Internal pull resistors: most MCUs have software-enabled internal pull-ups (~30–50 kΩ); enable them via GPIO config to save board space — not strong enough for I2C.
+
+Always pull unused inputs to a defined level — floating inputs draw power and pick up noise, causing erratic behavior.`,
+    ['Electronics']),
+
+  card('seed-decoupling', 'Decoupling & Bypass Capacitors',
+    `Capacitors placed close to IC power pins to suppress noise and supply transient currents.
+
+Why needed: when an IC switches, it draws a brief current spike. Trace inductance prevents the supply from responding instantly → voltage dip → glitches or resets.
+
+Standard practice:
+- 0.1 µF (100 nF) ceramic on every Vcc pin of every IC, placed within ~5mm of the pin
+- 10 µF bulk cap near each power supply / regulator output
+- Use multiple values in parallel (e.g. 1 nF + 100 nF + 10 µF) to cover a wide frequency range
+
+Why ceramic (X7R/X5R): low ESR, low ESL → effective at high frequencies. Avoid Y5V (large capacitance change with voltage).
+
+Bypass cap = AC short to ground for noise; bulk cap = energy reservoir for low-frequency demand.`,
+    ['Electronics']),
+
+  card('seed-impedance-matching', 'Impedance Matching',
+    `Matching source and load impedance to maximize power transfer or minimize signal reflections.
+
+For maximum power transfer: Z_load = Z_source (DC) or Z_load = Z_source* (AC, complex conjugate).
+
+For high-speed signals (transmission lines): Z_termination = Z_0 (characteristic impedance of the trace, typically 50Ω for RF / single-ended, 100Ω differential for USB/Ethernet).
+
+Why it matters in PCB design:
+- Reflections: impedance mismatch causes signals to reflect, distorting waveforms — worst at fast edges
+- Critical for: DDR, USB high-speed, HDMI, Ethernet, PCIe, MIPI CSI/DSI
+- Controlled-impedance traces: layout calculator (microstrip / stripline) sizes trace width based on stack-up
+
+Matching techniques: series termination, parallel termination, AC-coupled termination, Pi/T networks.`,
+    ['Electronics']),
+
+  card('seed-oscillator-crystal', 'Oscillator / Crystal',
+    `Generates a stable clock signal for digital circuits.
+
+Crystal (XTAL): 2-pin quartz resonator — vibrates at a precise frequency (e.g. 8 MHz, 16 MHz, 32.768 kHz). Needs an external oscillator circuit (usually two load capacitors and the MCU's internal Pierce oscillator).
+
+Crystal oscillator (XO): self-contained 4-pin module with crystal + oscillator circuit + output buffer. Just needs power; outputs a clean square wave.
+
+Key parameters:
+- Frequency tolerance: ±10 ppm to ±100 ppm
+- Load capacitance (CL): match the crystal's spec (typ. 8–22 pF) using two equal load caps
+- Drive level: power dissipated in the crystal (overdriving damages it)
+
+Common uses:
+- 32.768 kHz: RTC (real-time clock) — exactly 2^15 Hz, divides cleanly into seconds
+- 8/16/25 MHz: MCU main clock; internal PLL multiplies up to CPU frequency
+- TCXO/OCXO: temperature-compensated / oven-controlled, used in GPS, telecom (sub-ppm stability)`,
+    ['Electronics']),
+
+  card('seed-relay-optocoupler', 'Relays & Optocouplers',
+    `Components that provide electrical isolation between low-voltage control and high-voltage / noisy circuits.
+
+Mechanical relay:
+- Coil + electromagnet moves a physical contact
+- Switches AC or DC, high voltage / current
+- Slow (ms scale), wears out (~10^5–10^6 cycles), audible click
+- Drive with NPN transistor + flyback diode across coil
+
+Solid-state relay (SSR):
+- Optically isolated TRIAC (AC) or MOSFET (DC) switch
+- Silent, fast, long-lived; pricier
+- Zero-cross switching reduces EMI
+
+Optocoupler:
+- LED + phototransistor in a single package
+- Transfers a digital signal across an isolation barrier (kV rating)
+- Used for: ground isolation, signaling between high-voltage and low-voltage domains, gate drivers, MIDI input
+- Common parts: PC817, 6N137 (high-speed)`,
+    ['Electronics']),
+
+  card('seed-pcb-design', 'PCB Design Basics',
+    `Printed Circuit Board — substrate (FR-4 most common) with copper traces routing signals between components.
+
+Typical layer stack-ups:
+- 2-layer: simple boards, MCU prototypes, slow signals
+- 4-layer: signal / GND / PWR / signal — much better for high-speed (return-current path on adjacent ground plane)
+- 6+ layers: dense designs, controlled impedance, higher pin counts
+
+Design rules to remember:
+- Keep ground plane as solid as possible — provides low-impedance return path
+- Decoupling caps next to every IC power pin
+- Match trace impedance for high-speed signals (USB, DDR, Ethernet)
+- Length-match differential pairs and parallel buses (DDR data lanes)
+- Avoid right-angle traces at high speed — use 45° or curves
+
+Tools: KiCad (free), Altium Designer, Eagle (deprecated → Fusion), OrCAD.
+Manufacturing: Gerber + drill files → fab houses (JLCPCB, OSH Park, PCBWay).`,
+    ['Electronics']),
+
+  card('seed-ground-types', 'Grounding (Analog vs Digital)',
+    `Mixing fast-switching digital current with sensitive analog signals on the same ground plane creates noise.
+
+Strategies:
+- Single solid ground plane: simplest, works well for most boards if components are placed thoughtfully
+- Split ground planes (AGND vs DGND): connected at a single point (the ADC's GND pin or a 0Ω jumper) to prevent digital return current from flowing under analog components
+- Star grounding: each subcircuit has its own short return path to a single ground point
+
+Common pitfalls:
+- Routing a high-current digital trace across an analog signal's return path
+- Splitting a ground plane and forcing return current to take a long path → forms a loop antenna → radiates EMI
+- Forgetting to tie chassis ground to signal ground (ESD protection)
+
+Rule: keep return current loops small. Place decoupling caps so the high-frequency loop is tiny.`,
+    ['Electronics']),
+
+  // ── Hardware ───────────────────────────────────────────────────────────────
+  card('seed-fpga', 'FPGA',
+    `Field-Programmable Gate Array — reconfigurable digital logic chip.
+
+Architecture:
+- LUTs (Look-Up Tables): implement any N-input boolean function (typically 4–6 input)
+- Flip-flops: per-LUT registers
+- DSP blocks: hardware multipliers / MACs
+- Block RAM (BRAM): on-chip SRAM
+- Routing fabric: programmable interconnect between blocks
+- I/O cells: configurable as LVCMOS, LVDS, etc.
+
+Programmed via HDL (Verilog or VHDL) → synthesis → place & route → bitstream loaded into config SRAM at power-up.
+
+vs ASIC:
+- FPGA: reprogrammable, lower NRE cost, higher unit cost, lower clock speed, more power
+- ASIC: fixed function, very high NRE cost, low unit cost at volume, faster, lower power
+
+Use cases: high-speed signal processing, prototyping, custom interfaces, networking acceleration, glue logic.
+Vendors: AMD/Xilinx, Intel/Altera, Lattice, Microchip.`,
+    ['Hardware']),
+
+  card('seed-asic', 'ASIC',
+    `Application-Specific Integrated Circuit — custom silicon designed for a single fixed function.
+
+Design flow:
+1. RTL design (Verilog/VHDL)
+2. Functional verification (simulation, formal)
+3. Synthesis → gate-level netlist
+4. Place & route → physical layout
+5. Sign-off: timing, power, DRC, LVS
+6. Tape-out → fab → packaging → bring-up
+
+Tradeoffs vs FPGA:
+- NRE cost: $1M–$100M+ (mask sets, design, verification)
+- Unit cost: cents to dollars at volume
+- Performance: GHz clocks, lowest power per operation
+- Risk: a bug means a respin (months + millions)
+
+Examples: Apple M-series SoCs, Bitcoin mining chips, NVIDIA GPUs, Google TPUs, Tesla FSD chip.
+
+When to choose ASIC: high volume (>100k units), tight power/perf targets, or differentiation that justifies the investment.`,
+    ['Hardware']),
+
+  card('seed-verilog', 'Verilog / SystemVerilog',
+    `Hardware Description Language for designing digital logic — synthesizable subset describes circuits.
+
+Combinational logic:
+    assign y = a & b;
+    always @(*) begin
+        case (sel)
+            2'b00: out = in0;
+            2'b01: out = in1;
+            default: out = 0;
+        endcase
+    end
+
+Sequential (clocked) logic:
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) q <= 0;
+        else       q <= d;
+    end
+
+Key concepts:
+- wire: continuous assignment (combinational)
+- reg: holds value across cycles (often a flip-flop after synthesis)
+- Blocking (=) vs non-blocking (<=): use <= in clocked always blocks
+- Parameterized modules with parameter / generate
+
+SystemVerilog adds: structs, enums, interfaces, classes (for testbenches), assertions, coverage.`,
+    ['Hardware']),
+
+  card('seed-logic-gates', 'Logic Gates',
+    `Building blocks of digital electronics — implement Boolean functions.
+
+Basic gates:
+- NOT (inverter): Y = ~A
+- AND: Y = A & B           (1 only if both 1)
+- OR:  Y = A | B           (1 if either is 1)
+- XOR: Y = A ^ B           (1 if inputs differ)
+- NAND: Y = ~(A & B)       — universal gate
+- NOR:  Y = ~(A | B)       — universal gate
+- XNOR: Y = ~(A ^ B)
+
+CMOS implementation: each gate built from PMOS (pull-up) and NMOS (pull-down) transistor pairs. NAND uses 4 transistors, NOR uses 4. Static CMOS = no current when idle.
+
+Universal gates: NAND or NOR alone can implement any boolean function. Manufacturers exploit this — most logic is built from NAND in standard cell libraries.
+
+Truth tables, Karnaugh maps, and Boolean algebra (De Morgan's laws) are the tools for simplifying gate-level logic.`,
+    ['Hardware']),
+
+  card('seed-flipflop-latch', 'Flip-Flops vs Latches',
+    `Both store one bit, but they differ in when they capture data.
+
+Latch (level-sensitive):
+- SR latch: cross-coupled NAND/NOR; transparent when enable is high
+- D latch: D passes through to Q while EN is high; held when EN is low
+- Glitches in D propagate while transparent → harder to time
+
+Flip-Flop (edge-sensitive):
+- Captures D only on the active clock edge (rising or falling)
+- D Flip-Flop is the workhorse of synchronous design
+- Setup time: D must be stable BEFORE the clock edge
+- Hold time: D must remain stable AFTER the clock edge
+- Violating setup/hold → metastability (output undefined for a while)
+
+Variants: T (toggle), JK (set/reset/toggle), SR.
+
+Synchronous design rule: use only edge-triggered flip-flops, all clocked from the same clock — makes timing analysis tractable.`,
+    ['Hardware']),
+
+  card('seed-pcie', 'PCIe',
+    `Peripheral Component Interconnect Express — high-speed serial expansion bus.
+
+Topology: point-to-point (not a shared bus) — each device has a dedicated link to a switch or root complex.
+
+Lanes: each lane = 1 differential transmit pair + 1 differential receive pair (2 wires each). Devices use ×1, ×4, ×8, ×16 lanes.
+
+Speeds (per lane, per direction):
+- Gen 1: 2.5 GT/s (250 MB/s)
+- Gen 2: 5 GT/s   (500 MB/s)
+- Gen 3: 8 GT/s   (~985 MB/s, 128b/130b encoding)
+- Gen 4: 16 GT/s  (~1.97 GB/s)
+- Gen 5: 32 GT/s  (~3.94 GB/s)
+- Gen 6: 64 GT/s  (PAM4 modulation)
+
+Layered protocol: Physical (SERDES) → Data Link (TLP / DLLP, retry) → Transaction (memory/IO/config requests).
+
+Used by: NVMe SSDs, GPUs, NICs, accelerators (TPUs, DPUs).`,
+    ['Hardware']),
+
+  card('seed-clock-domains', 'Clock Domain Crossing (CDC)',
+    `When a signal crosses between two regions running on different (asynchronous) clocks, careful synchronization is needed to avoid metastability.
+
+Single-bit CDC: 2-flop synchronizer.
+    always @(posedge clk_b) begin
+        sync1 <= signal_a;
+        sync2 <= sync1;     // sync2 is safe to use in clk_b domain
+    end
+    Drops MTBF dramatically — 2 stages typical, 3 in noisy / very fast designs.
+
+Multi-bit CDC: cannot just use 2-flop on each bit (skew between bits → corrupted value). Options:
+- Gray code counter (only 1 bit changes per step) for FIFO pointers
+- Async FIFO: standard pattern for crossing data buses between clock domains
+- Handshake (req/ack): for occasional events
+
+Tools: CDC linters (SpyGlass, Questa CDC) flag missed crossings.
+
+Symptom of bad CDC: design works most of the time but fails sporadically — hardest-to-debug class of HDL bug.`,
+    ['Hardware']),
+
+  card('seed-memory-mapped-io', 'Memory-Mapped I/O vs Port-Mapped I/O',
+    `Two ways a CPU communicates with peripherals.
+
+Memory-Mapped I/O (MMIO):
+- Peripheral registers appear in the CPU's normal address space
+- Same load/store instructions used for memory and peripherals
+- Used by: ARM (all), RISC-V, MIPS, modern x86 (PCIe MMIO)
+- Pros: no special instructions, cacheable regions can be marked uncacheable per page
+- Cons: peripherals consume address space
+
+Port-Mapped (Isolated) I/O:
+- Separate I/O address space, accessed with dedicated instructions (x86: IN, OUT)
+- Used by: legacy x86 (keyboard controller, ISA, legacy BIOS)
+- Pros: doesn't shrink memory address space
+- Cons: only x86 supports it; modern devices use MMIO over PCIe anyway
+
+In firmware: always declare MMIO pointers as volatile — otherwise the compiler may cache reads in registers and miss hardware updates.`,
+    ['Hardware']),
+
+  card('seed-ecc-memory', 'ECC Memory',
+    `Error-Correcting Code memory — stores extra parity bits to detect and correct bit flips caused by cosmic rays, electrical noise, or aging cells.
+
+SECDED (Single-Error Correct, Double-Error Detect):
+- Hamming code: 8 parity bits per 64-bit word (DDR4 ECC)
+- Corrects any single-bit error transparently
+- Detects (but cannot correct) double-bit errors → typically raises a machine check exception
+
+DDR5 on-die ECC: every chip has internal ECC for cell-level reliability (separate from system-level ECC across the bus).
+
+Where used:
+- Servers, datacenters, HPC: required — single-bit errors per GB-month are not negligible at scale
+- Workstations, embedded with high reliability needs (medical, automotive, aerospace)
+
+Cost: ~12.5% more DRAM chips, slightly higher latency, more expensive DIMMs.
+
+Soft errors: transient bit flips (cosmic ray hit) — recoverable with ECC. Hard errors: permanently stuck cells — ECC marks the page bad.`,
+    ['Hardware']),
+
+  card('seed-power-rails', 'Power Rails & Power Delivery',
+    `Modern SoCs need multiple voltage rails, each strictly regulated and sequenced.
+
+Typical rails on an embedded board:
+- Vbat / Vin: raw input (e.g. 5V from USB, 12V from supply, 3.7V from Li-ion)
+- Vcore (~0.9–1.2V): CPU/SoC core — high current, tightly regulated
+- VDDR (1.1V/1.2V/1.35V): DRAM
+- 1.8V: I/O for some peripherals, PHYs
+- 3.3V: most digital I/O, sensors, flash
+- 5V: USB host, some legacy peripherals
+
+Power sequencing: many SoCs require rails to come up in a specific order (e.g. core before I/O) — violating it can latch up the chip. PMICs (Power Management ICs) handle this automatically.
+
+PDN (Power Distribution Network) goals:
+- Low impedance from DC up through the board's max switching frequency
+- Solid power and ground planes
+- Distributed decoupling (bulk + local bypass caps)
+- Avoid plane splits across high-current paths`,
+    ['Hardware']),
+
+  card('seed-thermal', 'Thermal Management',
+    `Heat = power dissipation. Removing it is essential to keep silicon within its operating range (Tj_max usually 85–125°C).
+
+Thermal resistance (θ): °C/W — how much temperature rises per watt dissipated.
+    T_junction = T_ambient + P × (θ_jc + θ_cs + θ_sa)
+
+Heat removal methods (low to high power):
+- Bare package: relies on board copper to spread heat (~1–2W limit)
+- Thermal pad / vias: copper pour under exposed pad, vias to inner ground plane
+- Heatsink: extruded aluminum fins, attached with thermal interface material (TIM)
+- Active cooling: fan + heatsink, or liquid cooling (high-end CPUs/GPUs)
+
+Throttling: modern CPUs/SoCs measure die temperature and reduce clock/voltage when too hot — protects the chip but degrades performance.
+
+Embedded design tips:
+- Calculate worst-case dissipation with all peripherals on
+- Place hot components away from temperature-sensitive parts (crystals, voltage refs)
+- Add a temperature sensor + shutdown threshold for critical systems`,
+    ['Hardware']),
+
+  card('seed-jtag-vs-swd', 'JTAG vs SWD',
+    `Two debug/programming interfaces for ARM Cortex-M MCUs.
+
+JTAG (IEEE 1149.1):
+- 4 mandatory pins: TCK, TMS, TDI, TDO (+ optional TRST)
+- Standardized across many vendors (ARM, MIPS, Intel)
+- Can chain multiple devices on one bus (boundary scan)
+
+SWD (Serial Wire Debug, ARM-only):
+- 2 pins: SWCLK, SWDIO (bidirectional data)
+- Same debug capability as JTAG on ARM (halt, step, breakpoints, memory access)
+- Frees up pins for other use — preferred for small Cortex-M packages
+- SWO (optional 3rd pin): trace output (printf without UART)
+
+Most ARM debuggers (J-Link, ST-Link, DAPLink) support both — switch via the debugger config. SWD has effectively replaced JTAG for new ARM designs.`,
+    ['Hardware']),
+
+  card('seed-can-physical', 'CAN Physical Layer & Transceiver',
+    `CAN is a differential bus — two wires (CAN_H, CAN_L) carrying inverted signals to reject common-mode noise.
+
+Bit states:
+- Recessive (logical 1): both wires at ~2.5V, differential ≈ 0V
+- Dominant (logical 0): CAN_H ≈ 3.5V, CAN_L ≈ 1.5V, differential ≈ 2V
+
+Wired-AND arbitration: any node pulling dominant wins over recessive — enables non-destructive arbitration based on message ID priority.
+
+Bus topology:
+- Linear bus (no stars / stubs > 30cm at 1Mbps)
+- 120Ω termination at BOTH ends of the bus (not in the middle)
+- Up to ~40m at 1Mbps; longer at lower speeds
+
+Transceiver IC (e.g. TJA1051, MCP2551): converts MCU's TX/RX (logic level) to differential CAN bus signals. Includes:
+- Differential driver / receiver
+- Common-mode chokes optional for EMI
+- Bus fault protection (±58V on some parts)
+
+CAN FD: variant supporting up to 64 bytes data (vs 8) and faster bit rates (5–8 Mbps in data phase).`,
+    ['Hardware']),
+
+  card('seed-power-sequencing', 'Reset & Brown-Out Detection',
+    `Reset circuits ensure the MCU starts in a known state and stays out of trouble during voltage dips.
+
+Power-on reset (POR):
+- Internal: most MCUs have a built-in POR — releases reset once Vcc reaches a safe threshold
+- External: dedicated supervisor IC (e.g. MCP1318, TPS3839) drives RESET pin; better noise immunity
+
+Brown-out detection (BOD / BOR):
+- Monitors Vcc; asserts reset if it drops below a threshold (e.g. 2.7V)
+- Prevents code from running with insufficient voltage — which causes flash corruption, GPIO glitches, and undefined behavior
+- Typically configurable in MCU fuses / option bytes (STM32 BOR levels, AVR fuses)
+
+Watchdog reset: separate mechanism that resets if software hangs (see watchdog timer card).
+
+Best practice: enable POR, BOR, and WDT in production firmware. During flashing/debug, BOR may need to be set to the lowest level so a debugger that briefly drops Vcc doesn't reset the part.`,
+    ['Hardware']),
+
 ]

@@ -1,4 +1,13 @@
-export type TopicTag = 'OS' | 'Firmware' | 'Embedded' | 'Networking' | 'General' | string
+export type TopicTag =
+  | 'OS'
+  | 'Firmware'
+  | 'Embedded'
+  | 'Networking'
+  | 'Software'
+  | 'Electronics'
+  | 'Hardware'
+  | 'General'
+  | string
 
 export type ReviewGrade = 0 | 1 | 2 | 3 | 4 | 5
 // 0 = complete fail (Again), 3 = hard, 4 = good, 5 = easy

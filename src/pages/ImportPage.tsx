@@ -5,7 +5,7 @@ import type { ParsedCard, TopicTag } from '../types'
 import ImportPreview from '../components/import/ImportPreview'
 import Button from '../components/ui/Button'
 
-const DEFAULT_TAGS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'General']
+const DEFAULT_TAGS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'Software', 'Electronics', 'Hardware', 'General']
 
 export default function ImportPage() {
   const navigate = useNavigate()

@@ -10,6 +10,18 @@ const SECTION_TAG_MAP: Record<string, TopicTag> = {
   'os': 'OS',
   'firmware': 'Firmware',
   'embedded': 'Embedded',
+  'software': 'Software',
+  'c language': 'Software',
+  'c++': 'Software',
+  'cpp': 'Software',
+  'data structures': 'Software',
+  'algorithms': 'Software',
+  'electronics': 'Electronics',
+  'analog': 'Electronics',
+  'circuits': 'Electronics',
+  'hardware': 'Hardware',
+  'cpu architecture': 'Hardware',
+  'computer architecture': 'Hardware',
 }
 
 // Keyword → tag fallback scan
@@ -22,12 +34,12 @@ const TAG_KEYWORDS: Array<{ tag: TopicTag; words: string[] }> = [
   },
   {
     tag: 'Firmware',
-    words: ['bootloader', 'hal', 'jtag', 'flash memory', 'eeprom', 'register',
+    words: ['bootloader', 'hal', 'jtag', 'eeprom',
             'bare-metal', 'linker', 'gdb', 'debugger', 'tap controller', 'tck', 'tdi', 'tdo'],
   },
   {
     tag: 'Embedded',
-    words: ['rtos', 'dma', 'spi', 'i2c', 'uart', 'gpio', 'adc', 'pwm',
+    words: ['rtos', 'dma', 'spi', 'i2c', 'uart', 'gpio',
             'microcontroller', 'isr', 'baud', 'can bus', 'i2s', 'csi', 'dsi',
             'displayport', 'hdmi', 'miso', 'mosi', 'sclk'],
   },
@@ -35,7 +47,31 @@ const TAG_KEYWORDS: Array<{ tag: TopicTag; words: string[] }> = [
     tag: 'Networking',
     words: ['tcp', 'udp', 'ip address', 'mac address', 'osi model', 'ethernet',
             'http', 'dns', 'router', 'subnet', 'nic', 'server', 'data center',
-            'azure', 'cloud', 'dpu'],
+            'azure', 'cloud', 'dpu', 'mqtt', 'tls', 'arp', 'dhcp'],
+  },
+  {
+    tag: 'Software',
+    words: ['pointer', 'malloc', 'struct', 'enum', 'typedef', 'const ',
+            'volatile', 'static', 'header file', 'preprocessor', 'compiler',
+            'gcc', 'llvm', 'clang', 'c++', 'cpp', 'stl', 'std::', 'lambda',
+            'template', 'rtti', 'inheritance', 'polymorphism',
+            'array', 'linked list', 'hash table', 'binary tree', 'big o',
+            'sorting', 'recursion'],
+  },
+  {
+    tag: 'Electronics',
+    words: ['resistor', 'capacitor', 'inductor', 'op-amp', 'transistor',
+            'mosfet', 'bjt', 'ohm', 'voltage divider', 'rc filter', 'low-pass',
+            'high-pass', 'band-pass', 'schmitt', 'diode', 'led', 'relay',
+            'oscilloscope', 'multimeter', 'breadboard', 'pcb'],
+  },
+  {
+    tag: 'Hardware',
+    words: ['soc', 'asic', 'fpga', 'ddr', 'sram', 'dram', 'flash memory',
+            'rom', 'cortex-m', 'risc-v', 'mmu', 'alu', 'pipeline', 'superscalar',
+            'cache', 'branch prediction', 'memory bus', 'usb', 'pcie', 'phy',
+            'multiplexer', 'mux', 'register transfer', 'verilog', 'vhdl',
+            'logic gate', 'flip-flop', 'datasheet'],
   },
 ]
 

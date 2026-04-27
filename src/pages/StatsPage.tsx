@@ -4,7 +4,7 @@ import { useSettingsStore } from '../store/settingsStore'
 import type { TopicTag } from '../types'
 import Badge from '../components/ui/Badge'
 
-const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking']
+const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'Software', 'Electronics', 'Hardware']
 
 const startOfToday = () => {
   const d = new Date()

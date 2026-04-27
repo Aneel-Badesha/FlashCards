@@ -10,7 +10,7 @@ const MODE_LABELS: Record<ReviewMode, string> = {
   topic: 'By Topic',
 }
 
-const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking']
+const TOPICS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'Software', 'Electronics', 'Hardware']
 
 export default function ReviewPage() {
   const { mode: modeParam } = useParams<{ mode?: ReviewMode }>()

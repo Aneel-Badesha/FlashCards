@@ -4,7 +4,7 @@ import { useCardStore } from '../../store/cardStore'
 import Button from '../ui/Button'
 import Badge from '../ui/Badge'
 
-const ALL_TAGS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'General']
+const ALL_TAGS: TopicTag[] = ['OS', 'Firmware', 'Embedded', 'Networking', 'Software', 'Electronics', 'Hardware', 'General']
 
 interface Props {
   card: Card
